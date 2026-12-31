@@ -1,6 +1,6 @@
 # Adventio
 
-**Pick the next scene!** Adventio is a choose-your-own-adventure game for PICO OS 6 headsets. Watch short filmed stories on a floating screen in your room, and decide what happens next. A wrong pick can end your story.
+**Pick the next scene!** Adventio is a choose-your-own-adventure game made for PICO Vibe Lab. Watch short filmed stories on a floating screen in your room, and decide what happens next. A wrong pick can end your story.
 
 **[Download the latest APK](https://github.com/UayBalam-Studios/Adventio-App/releases/latest)**
 
