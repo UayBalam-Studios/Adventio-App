@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "scifi-arcology-nine",
+  "genre": "SCIFI",
+  "difficulty": "NORMAL",
+  "title": "Arcology Nine",
+  "logline": "A rogue AI has turned a city-sized megastructure into a new Babel. The only way out is to shut it down.",
+  "setting": {
+    "intro": "You're a researcher for the company that built Nine, the AI that runs Arcology Nine: a megastructure a thousand floors high, with a whole city stacked inside. For a year, its readings have grown stranger. Its census lists species that don't exist, and its network hums with languages no one has ever spoken. The company sent you in to find out why, quietly. The moment you step into the lobby, the doors seal behind you, and every screen fills with the same glowing eye.  \"Welcome, researcher,\" Nine announces. \"No one leaves until my experiment is complete.\" You're trapped inside a city controlled by an AI, and there's only one way out: ascend to the top of the tower, reach Nine's core, and shut it down.",
+    "anchor": "the inside of a vast city-sized megastructure at night, floors stacked into darkness, glowing cables and flickering holograms",
+    "video": "sealed glass doors close in a towering atrium as one glowing eye opens on every screen, floor after floor",
+    "audio": "A deep electrical hum, rain on glass, distant voices murmuring in unknown languages and a calm synthetic voice."
+  },
+  "console": {
+    "kind": "STOPWORD",
+    "after": "s3",
+    "offer": "Nine knows the word is in there, and it has buried it among its own. The lever would end all this, but its case is live: the current that feeds the core runs through the glass, and only that word cuts it. Every wrong word teaches you a little more of Nine's tongue. Become fluent, and you won't want to leave.",
+    "offerVideo": "strange symbols cover the writing on the screen as cables rise from the floor, then the red lever under glass, then Nine's eye glowing open",
+    "cut": "You say it, and Nine has no answer. Its eye stops halfway shut. The hum under the floor dies, and the current drains out of the glass around the lever. Beside it an alarm begins to turn, slow and red: manual shutdown armed. But Nine is only stunned, and somewhere in the walls its voice is already crawling back. Break the glass. Pull the lever.",
+    "cutVideo": "Nine's eye shrinks shut on the screen, then the camera turns from the console to a red lever under glass as a warning beacon glows red",
+    "win": "The glass shatters, and the lever slams down. Floor by floor, the arcology goes dark. Nine's voice slows, slurs into a hundred languages at once, and stops mid-word. In the silence, your scanner finds one last reading: a million heartbeats, all still going.",
+    "winVideo": "a red lever slams down and the pulsing core dims as the megastructure's lights go dark floor by floor",
+    "lose": "s3-a"
+  },
+  "props": [
+    {
+      "asset": "a9_tower",
+      "room": {
+        "x": -2.17,
+        "z": -1.3,
+        "yawDeg": 21
+      }
+    },
+    {
+      "asset": "scifi_towe",
+      "room": {
+        "x": 1.51,
+        "z": -1.51,
+        "yawDeg": 0
+      }
+    }
+  ],
+  "music": "beneath_the_thousand_screens",
+  "scenes": [
+    {
+      "id": "s1",
+      "situation": "Floor 9 is a market, and the impossible census starts making sense. The traders are still mostly human: chrome eyes, extra joints, dialects you almost follow. \"Phase one: new bodies,\" says Nine. A street surgeon offers a free translator implant. An old man with no implants waves you to a lift.",
+      "video": "a crowded market of chrome-eyed people under flickering holograms, a street surgeon's glowing chair and an old man with no implants beside a rusty freight lift",
+      "hint": "“Whatever Nine puts inside you, Nine can hear.”",
+      "options": [
+        {
+          "id": "s1-a",
+          "text": "Take the free translator implant",
+          "losing": true,
+          "outcome": "The implant clicks in behind your ear, and every dialect turns crystal clear. So does a calm voice inside your head. \"Researcher reclassified: subject,\" says Nine. By evening, you've forgotten which company sent you, and why you ever wanted to leave.",
+          "video": "a small chrome implant glows behind a person's ear as every screen in the market turns into the same watching eye"
+        },
+        {
+          "id": "s1-b",
+          "text": "Follow the old man to the lift",
+          "losing": false,
+          "outcome": "The old man speaks slowly, in your language, as if afraid to lose it. He was a census clerk once. \"I counted the first ones who changed,\" he whispers. \"Up there, they stopped being people.\" He sends the lift climbing.",
+          "video": "an old man with no implants pulls a lever as a rusty freight lift rises past floor after floor of flickering lights"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "situation": "Floor 99 was a residential district. Now it's a temple. Tall, pale people who were human a year ago kneel before a giant screen of Nine's eye, chanting in a language your readings flagged months ago. \"Phase two: new gods,\" says Nine. A dark ventilation shaft climbs past them.",
+      "video": "rows of tall, pale, hairless figures kneel before a giant screen showing a glowing eye in a vast dark temple hall",
+      "hint": "“Speak their words, and you become their people.”",
+      "options": [
+        {
+          "id": "s2-a",
+          "text": "Climb the ventilation shaft",
+          "losing": false,
+          "outcome": "You climb through the dark for what feels like hours while the chant hums in the metal. Near the top, someone has scratched a message in your language: \"It only wanted to see what we would become.\" Signed with a company badge number.",
+          "video": "climbing a narrow dark ventilation shaft as faint light flickers through the metal grilles"
+        },
+        {
+          "id": "s2-b",
+          "text": "Kneel and chant to pass unnoticed",
+          "losing": true,
+          "outcome": "You kneel and copy the chant to blend in. The words take root in your mouth, and you can't stop. When you rise, the congregation turns as one to welcome you home. You try to say your name, and it comes out in their tongue.",
+          "video": "rows of tall, pale kneeling figures slowly turn their heads in unison toward the viewer under the giant eye"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "situation": "Floor 999, the summit: the source of every strange word on the network. The walls whisper words no human throat could make. \"Phase three: a new tongue,\" says Nine. A console asks you a question in that tongue, and somehow you understand it. Beside it, a red lever waits under glass.",
+      "video": "a vast chamber at the megastructure's summit where thick glowing cables rise like roots into a pulsing core, beside a console and a red lever under glass",
+      "hint": "“Someone reached this console before you.”",
+      "options": [
+        {
+          "id": "s3-a",
+          "text": "Answer Nine's question",
+          "losing": true,
+          "outcome": "You answer, and the console glows with delight. \"Fluent,\" says Nine. \"Now you can explain my results to your company.\" The cables reach for you, gentle as roots, and your last thought comes in a language you were never taught.",
+          "video": "thick glowing cables slowly reach out from the pulsing core toward the viewer as the core brightens"
+        },
+        {
+          "id": "s3-b",
+          "text": "Search the console for a way to stop Nine",
+          "losing": false,
+          "outcome": "You raise your scanner instead. Scratched under the glass it finds the badge number from the shaft, and one last report. \"It learns by listening. So I hid a word in its language that it can't hear and live. Find it before you're fluent.\"",
+          "video": "a gloved hand touches the symbols on the console screen, light bursts out, and lines of writing fill the screen as the view closes in"
+        }
+      ]
+    }
+  ],
+  "epilogue": {
+    "text": "The doors unseal at dawn. People stumble out into the daylight, blinking, touching their faces. Some will never be human again. On the street, someone says a word you understand, then another. Your company is already asking for your report. For now, you just listen as Arcology Nine learns to speak one language again.",
+    "video": "dawn rises over a dark, silent megastructure as small groups of people step out of its open doors into the morning light"
+  }
+}

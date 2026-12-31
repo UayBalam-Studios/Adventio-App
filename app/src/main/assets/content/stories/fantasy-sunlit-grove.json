@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "id": "fantasy-sunlit-grove",
+  "genre": "FANTASY",
+  "difficulty": "NORMAL",
+  "title": "The Sunlit Grove",
+  "logline": "The brightest woods have rules. Break one and the forest keeps you forever.",
+  "setting": {
+    "intro": "You step into the Sunlit Grove, a vibrant forest where the leaves shimmer like emeralds and the air smells of crushed pine and sweet nectar. But even the brightest woods have rules that must be respected by travelers.",
+    "anchor": "a sunlit enchanted forest of giant trees with shimmering emerald leaves, golden light shafts and drifting pollen",
+    "video": "a mossy path winds between giant trees whose emerald leaves shimmer as pollen drifts through golden shafts of light",
+    "audio": "Bright birdsong, leaves rustling in a warm breeze, a distant babbling brook and soft chimes."
+  },
+  "props": [
+    {
+      "asset": "enchanted_pine_tree",
+      "slot": "LEFT_FLANK",
+      "yawDeg": 0,
+      "room": {
+        "x": -3.24,
+        "z": -2.91,
+        "yawDeg": -26
+      }
+    },
+    {
+      "asset": "enchanted_pine_tree",
+      "slot": "RIGHT_FLANK",
+      "yawDeg": 25,
+      "room": {
+        "x": 1.3,
+        "z": -2.73,
+        "yawDeg": 26
+      }
+    },
+    {
+      "asset": "forest_bush",
+      "slot": "LEFT_FRONT",
+      "yawDeg": 20,
+      "room": {
+        "x": -2.9,
+        "z": -1.77,
+        "yawDeg": 20
+      }
+    },
+    {
+      "asset": "rock_cluster",
+      "slot": "RIGHT_FRONT",
+      "yawDeg": 0,
+      "room": {
+        "x": -0.48,
+        "z": -1.78,
+        "yawDeg": -8
+      }
+    },
+    {
+      "asset": "rock_cluster",
+      "slot": "LEFT_OUTER",
+      "yawDeg": 35,
+      "room": {
+        "x": -1.84,
+        "z": -2.56,
+        "yawDeg": 35
+      }
+    },
+    {
+      "asset": "enchanted_pine_tree",
+      "slot": "RIGHT_OUTER",
+      "yawDeg": -20,
+      "room": {
+        "x": 2.7,
+        "z": -2.18,
+        "yawDeg": -16
+      }
+    },
+    {
+      "asset": "pine_tree",
+      "room": {
+        "x": -1.83,
+        "z": -1.07,
+        "yawDeg": 0
+      }
+    },
+    {
+      "asset": "forest_bush",
+      "room": {
+        "x": 1.67,
+        "z": -1.34,
+        "yawDeg": -21
+      }
+    },
+    {
+      "asset": "pine_tree",
+      "room": {
+        "x": 2.91,
+        "z": -0.66,
+        "yawDeg": -17
+      }
+    }
+  ],
+  "music": "beneath_the_ancient_boughs",
+  "scenes": [
+    {
+      "id": "s1",
+      "situation": "A wide, babbling brook blocks your path. You can cross via a sturdy bridge made of woven sunbeams, or hop across a series of oversized, perfectly flat lily pads. Downstream, the water runs shallow and clear over smooth stones.",
+      "video": "a wide babbling brook crossed by a glowing bridge of woven sunbeams, with giant flat lily pads and a shallow stony ford downstream",
+      "hint": "“Nature's stepping stones often are not as sturdy as they seem.”",
+      "options": [
+        {
+          "id": "s1-a",
+          "text": "Walk across the sunbeam bridge",
+          "losing": false,
+          "outcome": "The bridge hums warmly under your boots. You cross high above the bubbling water and step down onto soft, sunny moss.",
+          "video": "walking across a glowing bridge of woven sunbeams above a sparkling brook"
+        },
+        {
+          "id": "s1-b",
+          "text": "Hop across the giant lily pads",
+          "losing": true,
+          "outcome": "You leap from one giant lily pad to the next, each one sinking beneath your weight and sending ripples across the water. Halfway across, a pad tears under your boot, plunging you into the cold river.",
+          "video": "The giant lily pad breaks as you step on it."
+        },
+        {
+          "id": "s1-c",
+          "text": "Wade across the shallow ford",
+          "losing": false,
+          "outcome": "The water is cold and only knee-deep. Tiny silver fish dart around your boots as you splash across to the far bank.",
+          "video": "wading through a shallow clear stream over smooth stones as tiny silver fish dart past"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "situation": "In a sun-drenched clearing, a ring of dancing fairies invites you to join their lively jig. Nearby, a solitary, glowing badger gestures for you to follow it down a root-tangled path. Besides you, an old oak offers low branches to climb for a look ahead.",
+      "video": "a sun-drenched clearing where tiny glowing fairies dance in a ring of flowers while a glowing badger waits by a root-tangled path",
+      "hint": "“Never step into a ring that has no end.”",
+      "options": [
+        {
+          "id": "s2-a",
+          "text": "Follow the glowing badger",
+          "losing": false,
+          "outcome": "The badger trundles ahead, lighting the way between twisting roots, and leads you out of the clearing without a single wrong turn.",
+          "video": "following a softly glowing badger along a root-tangled forest path"
+        },
+        {
+          "id": "s2-b",
+          "text": "Cast a rain spell on the fairies",
+          "losing": false,
+          "outcome": "You whisper an ancient spell, and rain begins to fall over the fairy ring. The fairies squeal and scatter, their endless dance broken. With the path clear, you slip past the ring and leave the clearing safely.",
+          "video": "The player raises a hand or staff toward the dancing fairies. Enchanted rain cloud forms above the ring, releasing raindrops. The fairies scatter in different directions."
+        },
+        {
+          "id": "s2-c",
+          "text": "Join the fairies' lively jig",
+          "losing": true,
+          "outcome": "Fairy dances last for centuries. You dance until your boots wear through and you turn into a hollow, moss-covered log.",
+          "video": "a ring of glowing fairies spins faster and faster as moss slowly creeps over a pair of worn boots"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "situation": "At the forest's edge, a massive tree offers two fruits: a bright, sparkling golden apple and a fuzzy, ordinary-looking blue peach. Its bark folds into a sleepy, patient face, as if waiting to be asked.",
+      "video": "a massive ancient tree at the forest edge holds a sparkling golden apple and a fuzzy blue peach, a sleepy face in its bark",
+      "hint": "“The forest hides its truest gifts in humble packages.”",
+      "options": [
+        {
+          "id": "s3-a",
+          "text": "Take the sparkling golden apple",
+          "losing": true,
+          "outcome": "The golden apple is pure, concentrated sunlight. Taking a bite turns you instantly into a beautiful, but inanimate, crystal statue.",
+          "video": "a sparkling golden apple blazes with light as the hand holding it turns to glittering crystal"
+        },
+        {
+          "id": "s3-b",
+          "text": "Eat the ordinary blue peach",
+          "losing": false,
+          "outcome": "The peach is soft and impossibly sweet. Juice runs down your chin, and the whole grove seems to sigh with approval.",
+          "video": "biting into a fuzzy blue peach as warm golden light washes over the forest"
+        },
+        {
+          "id": "s3-c",
+          "text": "Ask the tree to choose for you",
+          "losing": false,
+          "outcome": "The tree yawns, shakes one branch, and drops the fuzzy blue peach into your hands. You take a big, juicy bite.",
+          "video": "a sleepy face in the bark of a giant tree yawns and drops a fuzzy blue peach into waiting hands"
+        }
+      ]
+    }
+  ],
+  "epilogue": {
+    "text": "The juice of the blue peach fills you with a warm, buoyant energy. The giant trees part, revealing a clear, safe path out of the grove, leaving you with a pocketful of stardust and the cheerful song of the forest in your heart.",
+    "video": "giant trees part to reveal a clear sunlit path out of the grove as glittering stardust drifts through the air"
+  }
+}

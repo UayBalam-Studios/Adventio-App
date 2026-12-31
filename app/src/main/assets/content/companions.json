@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "companions": [
+    {
+      "id": "aldric",
+      "name": "Sir Aldric",
+      "title": "the Oathbound Knight",
+      "backstory": "He swore never to speak a false word, and the oath swore back. Lies show themselves to him.",
+      "personality": {
+        "tag": "Honorable",
+        "line": "Steady, never lies."
+      },
+      "equipment": {
+        "name": "a tower-painted shield"
+      },
+      "presentation": "Sir Aldric steps out of a shaft of sunlight, shield on his arm. \"Lead on,\" he says. \"I will tell you only what is true.\"",
+      "ability": {
+        "kind": "REVEAL",
+        "name": "Truthsworn"
+      }
+    },
+    {
+      "id": "rook",
+      "name": "Rook Alvarez",
+      "title": "the Stuntman",
+      "backstory": "A film stuntman who has taken every fall a script could invent. He walks away from all of them, and he means to make sure you do too.",
+      "personality": {
+        "tag": "Fearless",
+        "line": "Jumps first, asks questions on the way down."
+      },
+      "equipment": {
+        "name": "a coil of climbing rope"
+      },
+      "presentation": "Rook Alvarez drops from a low branch and lands in a crouch, grinning. \"Wherever this goes, I've fallen off worse.\"",
+      "ability": {
+        "kind": "GUARD",
+        "name": "Stunt Double",
+        "rescueLine": "He charges in ahead of you, takes the fall himself and limps back grinning. \"Not that one. Pick again.\""
+      }
+    },
+    {
+      "id": "mara",
+      "name": "Captain Mara Quill",
+      "title": "the Smuggler Pilot",
+      "backstory": "She flies by a compass whose needle never stops spinning. It has never been wrong once it finally settles, and she isn't about to start doubting it now.",
+      "personality": {
+        "tag": "Cocky",
+        "line": "Always one lucky break ahead of trouble."
+      },
+      "equipment": {
+        "name": "a dented brass compass"
+      },
+      "presentation": "Captain Mara Quill flips her brass compass open and watches the needle spin. \"Lucky us,\" she says. \"Let's find some trouble.\"",
+      "ability": {
+        "kind": "TIME",
+        "name": "Lucky Vector"
+      }
+    }
+  ]
+}

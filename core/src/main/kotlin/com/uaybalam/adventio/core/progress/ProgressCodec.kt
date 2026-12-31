@@ -1,0 +1,67 @@
+package com.uaybalam.adventio.core.progress
+
+import com.uaybalam.adventio.core.run.Difficulty
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+object ProgressCodec {
+    const val VERSION = 1
+
+    fun encode(progress: Progress): String = PersistJson.encodeToString(ProgressFile.serializer(), ProgressFile.of(progress))
+
+    fun decode(text: String): Decoded<Progress> {
+        val file =
+            try {
+                PersistJson.decodeFromString(ProgressFile.serializer(), text)
+            } catch (e: IllegalArgumentException) {
+                return Decoded.Corrupt("unreadable: ${e.message?.lineSequence()?.firstOrNull()}")
+            }
+        if (file.version != VERSION) return Decoded.Corrupt("version ${file.version}")
+        if (file.runs < 0 || file.wins < 0 || file.losses < 0) return Decoded.Corrupt("negative count")
+        val completed = mutableMapOf<String, StoryRecord>()
+        for ((storyId, record) in file.completed) {
+            val best = difficultyOf(record.best) ?: return Decoded.Corrupt("difficulty ${record.best}")
+            if (storyId.isBlank() || record.wins < 1) return Decoded.Corrupt("record $storyId")
+            completed[storyId] = StoryRecord(best, record.wins, record.firstAtEpochMs)
+        }
+        val last = file.last ?: LastPicksFile()
+        return Decoded.Ok(Progress(file.runs, file.wins, file.losses, completed, LastPicks(last.companionId, last.genreId)))
+    }
+}
+
+internal val PersistJson =
+    Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+        explicitNulls = false
+    }
+
+internal fun difficultyOf(name: String): Difficulty? = Difficulty.entries.firstOrNull { it.name == name }
+
+@Serializable
+private data class ProgressFile(
+    val version: Int,
+    val runs: Int = 0,
+    val wins: Int = 0,
+    val losses: Int = 0,
+    val completed: Map<String, StoryRecordFile> = emptyMap(),
+    val last: LastPicksFile? = null,
+) {
+    companion object {
+        fun of(progress: Progress): ProgressFile =
+            ProgressFile(
+                version = ProgressCodec.VERSION,
+                runs = progress.runs,
+                wins = progress.wins,
+                losses = progress.losses,
+                completed = progress.completed.mapValues { (_, record) -> StoryRecordFile(record.best.name, record.wins, record.firstAtEpochMs) },
+                last = progress.last.takeIf { it != LastPicks() }?.let { LastPicksFile(it.companionId, it.genreId) },
+            )
+    }
+}
+
+@Serializable
+private data class StoryRecordFile(val best: String, val wins: Int, val firstAtEpochMs: Long)
+
+@Serializable
+private data class LastPicksFile(val companionId: String? = null, val genreId: String? = null)

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "props": [
+    {
+      "asset": "wooden_book_shelf",
+      "slot": "LEFT_FLANK",
+      "yawDeg": 30
+    },
+    {
+      "asset": "book_stack",
+      "slot": "RIGHT_FLANK",
+      "yawDeg": -180
+    }
+  ]
+}
